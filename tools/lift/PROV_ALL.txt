@@ -1762,8 +1762,10 @@ entry_B8D3 6
 entry_B8E0 6
 entry_B8E7 6
 entry_B8EF 6
+entry_B91A 6
 entry_B91D 6
 entry_B935 6
+entry_B949 6
 entry_B97A 6
 entry_B97D 6
 entry_B965 6

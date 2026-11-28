@@ -1624,6 +1624,7 @@ static void b6_entry_B70F(void);
 static void b6_entry_B835(void);
 static void b6_entry_B843(void);
 static void b6_entry_B846(void);
+static void b6_entry_B91A(void);
 static void b6_entry_B91D(void);
 static void b6_entry_B97A(void);
 static void b6_entry_B97D(void);
@@ -46744,6 +46745,7 @@ case 0xB843: b6_entry_B843(); break;
 case 0xB846: b6_entry_B846(); break;
 case 0xB494: if (swbank == prg[6]) b6_entry_B494(); else __builtin_trap(); break;
 case 0xB497: if (swbank == prg[6]) b6_entry_B497(); else __builtin_trap(); break;
+case 0xB91A: if (swbank == prg[6]) b6_entry_B91A(); else __builtin_trap(); break;
 case 0xB91D: if (swbank == prg[6]) b6_entry_B91D(); else __builtin_trap(); break;
 case 0xA8D5: if (swbank == prg[6]) b6_entry_A8D5(); else __builtin_trap(); break;
 case 0xB4A6: if (swbank == prg[6]) b6_entry_B4A6(); else __builtin_trap(); break;
@@ -75740,6 +75742,7 @@ static void b6_entry_B835(void);
 static void b6_entry_B83A(void);
 static void b6_entry_B843(void);
 static void b6_entry_B846(void);
+static void b6_entry_B91A(void);
 static void b6_entry_B91D(void);
 static void b6_entry_B859(void);
 static void b6_entry_B86A(void);
@@ -75753,6 +75756,7 @@ static void b6_entry_B8E0(void);
 static void b6_entry_B8E7(void);
 static void b6_entry_B8EF(void);
 static void b6_entry_B935(void);
+static void b6_entry_B949(void);
 static void b6_entry_B97A(void);
 static void b6_entry_B97D(void);
 static void b6_entry_B965(void);
@@ -106200,6 +106204,15 @@ b7_entry_F011(); return;
 nmi_pc = 0xB91A;
 nmi_poll("b6_LB910");
 }
+static void __attribute__((used)) b6_entry_B91A(void) {
+nmi_pc = 0xB91A;
+nmi_poll("b6_entry_B91A");
+nmi_poll("b6_entry_B91A");
+cycles += 3;
+b6_entry_B949(); return;
+nmi_pc = 0xB91D;
+nmi_poll("b6_entry_B91A");
+}
 static void __attribute__((used)) b6_entry_B91D(void) {
 nmi_pc = 0xB91D;
 nmi_poll("b6_entry_B91D");
@@ -106312,6 +106325,14 @@ cycles += 6;
 return;
 nmi_pc = 0xB94A;
 nmi_poll("b6_entry_B935");
+}
+static void __attribute__((used)) b6_entry_B949(void) {
+nmi_pc = 0xB949;
+nmi_poll("b6_entry_B949");
+cycles += 6;
+return;
+nmi_pc = 0xB94A;
+nmi_poll("b6_entry_B949");
 }
 static void __attribute__((used)) b6_entry_B965(void) {
 nmi_pc = 0xB965;
