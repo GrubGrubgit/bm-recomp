@@ -1643,6 +1643,8 @@ B91A 6 entry_B91A
 B91D 6 entry_B91D
 B935 6 entry_B935
 B949 6 entry_B949
+B94A 6 entry_B94A
+B94D 6 entry_B94D
 B97A 6 entry_B97A
 B97D 6 entry_B97D
 B965 6 entry_B965
