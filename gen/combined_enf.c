@@ -1549,6 +1549,7 @@ static void b6_entry_A125(void);
 static void b6_entry_A194(void);
 static void b6_entry_A1AD(void);
 static void b6_entry_A1B0(void);
+static void b6_entry_A1F1(void);
 static void b6_entry_A1F4(void);
 static void b6_entry_A202(void);
 static void b6_entry_A205(void);
@@ -45249,6 +45250,7 @@ case 0xA125: b6_entry_A125(); break;
 case 0xA194: b6_entry_A194(); break;
 case 0xA1AD: b6_entry_A1AD(); break;
 case 0xA1B0: b6_entry_A1B0(); break;
+case 0xA1F1: b6_entry_A1F1(); break;
 case 0xA1F4: b6_entry_A1F4(); break;
 case 0xA202: b6_entry_A202(); break;
 case 0xA205: b6_entry_A205(); break;
@@ -70495,6 +70497,7 @@ static void b6_entry_A125(void);
 static void b6_entry_A13B(void);
 static void b6_entry_A13D(void);
 static void b6_entry_A1CC(void);
+static void b6_entry_A1F1(void);
 static void b6_entry_A1F4(void);
 static void b6_entry_A1F9(void);
 static void b6_entry_A1FC(void);
@@ -86976,6 +86979,15 @@ cycles += 3;
 b7_entry_D81C(); return;
 nmi_pc = 0xA1F1;
 nmi_poll("b6_LA1EE");
+}
+static void __attribute__((used)) b6_entry_A1F1(void) {
+nmi_pc = 0xA1F1;
+nmi_poll("b6_entry_A1F1");
+nmi_poll("b6_entry_A1F1");
+cycles += 3;
+b6_entry_A201(); return;
+nmi_pc = 0xA1F4;
+nmi_poll("b6_entry_A1F1");
 }
 static void __attribute__((used)) b6_entry_A1F4(void) {
 nmi_pc = 0xA1F4;
