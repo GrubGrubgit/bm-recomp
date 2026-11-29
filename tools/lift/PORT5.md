@@ -27,7 +27,7 @@ fallthrough target body), switch, ADDRMAP, PROV_ALL, vec007A 6-line.
 Splice scripts wp_port5.py (B494/B497/B91D/A8D5), wp_port5b.py
 (B4A6/B97D), wp_port5c.py (BA03), wp_port5d.py + wp_port5d_fix.py
 (B202/B53D; enf block2 lacks B3FE so its B202 decl went block1-only),
-wp_port5e.py (B575/B578/B57B/B20F), wp_port5f.py (B58E/B253), wp_port5g.py (B97A), wp_port5h.py (B4A3), wp_port5i.py (B58B), wp_b2ec.py (B2EC), wp_a1f1.py (A1F1), wp_b91a.py (B91A), wp_b94x.py (B94A/B94D).
+wp_port5e.py (B575/B578/B57B/B20F), wp_port5f.py (B58E/B253), wp_port5g.py (B97A), wp_port5h.py (B4A3), wp_port5i.py (B58B), wp_b2ec.py (B2EC), wp_a1f1.py (A1F1), wp_b91a.py (B91A), wp_b94x.py (B94A/B94D). wp_vec8.py (9C46/B20C/AD08/B6F4/B4E1/B560/B6A6/B70C-repair/BBC2). wp_vec9.py (B4EE/B65B/B6AF).
 
 ## Verify
 gcc -fsyntax-only -Wall -Wextra: off zero warnings; enf warnings are
@@ -37,3 +37,11 @@ Warp matrix 8/8 clean (1700f each), gameplay soaks 4x4000f + 4x15000f
 120568f trap-free on the final engine (proves no area 1-3 regression).
 The all-bosses TAS (all 8 areas, natural entry) is green with and without these lifts, so it cannot observe warp-only vectors; for warp entry, soaks are the coverage. More ByteTable
 gap vectors may exist deeper in areas 5-8 (same whack-a-mole applies).
+
+## VEC8 (2026-11-29): 8 unmapped trap vectors + B70C repair
+9C46 (ladder rung NOPx3+LDA#06+BNE->L9C5B, type-50 direct path; byte-exact vs ROM), B20C (jmp-B23F), AD08 (jmp-ADA9), B6F4 (jmp-B787), B4E1 (jmp-B4ED RTS), B560 (jmp-B57D), B6A6 (jmp-B6AE RTS), B70C repair (was fallthrough to B70F+return, now jmp-B718 RTS), BBC2 (jmp-BBE2 RTS). 12 sibling primes already safe (auto-lifted bare RTS/JMP bodies, verified trap-free).
+Regen: lift.py manual_VEC8/b6.snip (entries 9C46,9C4D,9C54,9C5B-tail,B20C,AD08,B6F4; stubs B23F,ADA9,B787) + manual_VEC8/b4.snip (entries B4E1,B4ED,B560,B6A6,B70C,B718,BBC2,BBE2; stubs B57D,B6AE), UNWIND off+enforce (identical), wp_vec8.py splices decls/bodies/cases + ADDRMAP/PROV/vec007A.
+
+## VEC9 (2026-11-29): 3 true stock tank vectors (actor-1 correction)
+Dispatch indexes slot_actor-1 (C9AE sbc #1): tank behavior[i]=rom[i]=engine(i+1), so stock actors 51/56/58 use rom[50/55/57]. B4EE (jmp-B54F), B65B (jmp-B680), B6AF (jmp-B6E0); B78F/BE61 (actors 62/69) were already fully fixed in HEAD, not touched. all targets pre-exist as entries. Dungeon half of VEC8 unaffected (behavior index=actor there: +1 table shift cancels the -1).
+Regen: lift.py manual_VEC9/b4_9.snip (entries B4EE,B65B,B6AF; stubs B54F,B680,B6E0), UNWIND off+enforce (identical), wp_vec9.py.

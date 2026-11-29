@@ -1457,16 +1457,25 @@ static void b4_entry_B08E(void);
 static void b4_entry_B102(void);
 static void b4_entry_B132(void);
 static void b4_entry_B135(void);
+static void b4_entry_B4E1(void);
+static void b4_entry_B4ED(void);
 static void b4_entry_B4E4(void);
+static void b4_entry_B4EE(void);
 static void b4_entry_B4F1(void);
+static void b4_entry_B560(void);
 static void b4_entry_B563(void);
 static void b7_entry_C1FE(void);
 static void b7_entry_C20D(void);
 static void b4_entry_B64D(void);
 static void b4_entry_B650(void);
 static void b4_LB65A(void);
+static void b4_entry_B65B(void);
 static void b4_entry_B65E(void);
+static void b4_entry_B6A6(void);
+static void b4_entry_BBC2(void);
+static void b4_entry_BBE2(void);
 static void b4_entry_B6A9(void);
+static void b4_entry_B6AF(void);
 static void b4_entry_B6B2(void);
 static void b4_entry_B785(void);
 static void b4_entry_B78F(void);
@@ -1529,8 +1538,11 @@ static void b6_entry_9C2D(void);
 static void b6_entry_9C34(void);
 static void b6_entry_9C3B(void);
 static void b6_entry_9C42(void);
+static void b6_entry_9C46(void);
 static void b6_entry_9C49(void);
+static void b6_entry_9C4D(void);
 static void b6_entry_9C50(void);
+static void b6_entry_9C54(void);
 static void b6_entry_9C57(void);
 static void b6_entry_9C68(void);
 static void b6_entry_9C6B(void);
@@ -1587,6 +1599,7 @@ static void b6_entry_AC3F(void);
 static void b6_entry_AC63(void);
 static void b6_entry_AC66(void);
 static void b6_entry_ACFE(void);
+static void b6_entry_AD08(void);
 static void b6_entry_AD0B(void);
 static void b6_entry_AFFC(void);
 static void b6_entry_AFFF(void);
@@ -1605,6 +1618,7 @@ static void b6_entry_B3E3(void);
 static void b6_entry_B3E6(void);
 static void b6_entry_B3FE(void);
 static void b6_entry_B202(void);
+static void b6_entry_B20C(void);
 static void b6_entry_B20F(void);
 static void b6_entry_B253(void);
 static void b6_entry_B401(void);
@@ -1619,6 +1633,7 @@ static void b6_entry_B57B(void);
 static void b6_entry_B58B(void);
 static void b6_entry_B58E(void);
 static void b6_entry_B6E7(void);
+static void b6_entry_B6F4(void);
 static void b6_entry_B6F7(void);
 static void b6_entry_B70F(void);
 static void b6_entry_B835(void);
@@ -36376,6 +36391,8 @@ static void b7_L0000(void) { __builtin_trap(); }
 static void b6_entry_A2E9(void);
 static void b4_entry_93BD(void);
 static void b4_entry_B2B4(void);
+static void b4_entry_B70C(void);
+static void b4_entry_B718(void);
 static void b4_entry_B747(void);
 static void b4_L960E(void);
 static void b4_entry_9633(void);
@@ -37033,6 +37050,23 @@ nmi_poll("b4_LB71C");
 b4_LB747_in:;
 b4_entry_B747();
 return;
+}
+static void __attribute__((used)) b4_entry_B70C(void) {
+nmi_pc = 0xB70C;
+nmi_poll("b4_entry_B70C");
+nmi_poll("b4_entry_B70C");
+cycles += 3;
+b4_entry_B718(); return;
+nmi_pc = 0xB70F;
+nmi_poll("b4_entry_B70C");
+}
+static void __attribute__((used)) b4_entry_B718(void) {
+nmi_pc = 0xB718;
+nmi_poll("b4_entry_B718");
+cycles += 6;
+return;
+nmi_pc = 0xB719;
+nmi_poll("b4_entry_B718");
 }
 static void __attribute__((used)) b4_LB70C(void) {
 nmi_pc = 0xB70C;
@@ -46608,13 +46642,19 @@ case 0xB044: b4_entry_B044(); break;
 case 0xB102: if (swbank == prg[4]) b4_entry_B102(); else __builtin_trap(); break;
 case 0xB132: if (swbank == prg[4]) b4_entry_B132(); else __builtin_trap(); break;
 case 0xB135: if (swbank == prg[4]) b4_entry_B135(); else __builtin_trap(); break;
+case 0xB4E1: if (swbank == prg[4]) b4_entry_B4E1(); else __builtin_trap(); break;
 case 0xB4E4: if (swbank == prg[4]) b4_entry_B4E4(); else __builtin_trap(); break;
+case 0xB4EE: if (swbank == prg[4]) b4_entry_B4EE(); else __builtin_trap(); break;
 case 0xB4F1: if (swbank == prg[4]) b4_entry_B4F1(); else __builtin_trap(); break;
+case 0xB560: if (swbank == prg[4]) b4_entry_B560(); else __builtin_trap(); break;
 case 0xB563: if (swbank == prg[4]) b4_entry_B563(); else __builtin_trap(); break;
 case 0xB64D: if (swbank == prg[4]) b4_entry_B64D(); else __builtin_trap(); break;
 case 0xB650: if (swbank == prg[4]) b4_entry_B650(); else __builtin_trap(); break;
+case 0xB65B: if (swbank == prg[4]) b4_entry_B65B(); else __builtin_trap(); break;
 case 0xB65E: if (swbank == prg[4]) b4_entry_B65E(); else __builtin_trap(); break;
+case 0xB6A6: if (swbank == prg[4]) b4_entry_B6A6(); else __builtin_trap(); break;
 case 0xB6A9: b4_entry_B6A9(); break;
+case 0xB6AF: if (swbank == prg[4]) b4_entry_B6AF(); else __builtin_trap(); break;
 case 0xB6B2: b4_entry_B6B2(); break;
 case 0xB785: if (swbank == prg[4]) b4_entry_B785(); else __builtin_trap(); break;
 case 0xB78F: if (swbank == prg[4]) b4_entry_B78F(); else __builtin_trap(); break;
@@ -46665,6 +46705,7 @@ case 0x9C2D: b6_entry_9C2D(); break;
 case 0x9C34: b6_entry_9C34(); break;
 case 0x9C3B: b6_entry_9C3B(); break;
 case 0x9C42: b6_entry_9C42(); break;
+case 0x9C46: if (swbank == prg[6]) b6_entry_9C46(); else __builtin_trap(); break;
 case 0x9C49: b6_entry_9C49(); break;
 case 0x9C50: b6_entry_9C50(); break;
 case 0x9C57: b6_entry_9C57(); break;
@@ -46726,6 +46767,7 @@ case 0xAC3F: b6_entry_AC3F(); break;
 case 0xAC66: b6_entry_AC66(); break;
 case 0xAC63: if (swbank == prg[6]) b6_entry_AC63(); else __builtin_trap(); break;
 case 0xACFE: b6_entry_ACFE(); break;
+case 0xAD08: if (swbank == prg[6]) b6_entry_AD08(); else __builtin_trap(); break;
 case 0xAD0B: b6_entry_AD0B(); break;
 case 0xB118: b6_entry_B118(); break;
 case 0xB171: b6_entry_B171(); break;
@@ -46737,8 +46779,9 @@ case 0xB2AB: b6_entry_B2AB(); break;
 case 0xB2EC: b6_entry_B2EC(); break;
 case 0xB2EF: b6_entry_B2EF(); break;
 case 0xB6E7: b6_entry_B6E7(); break;
+case 0xB6F4: if (swbank == prg[6]) b6_entry_B6F4(); else __builtin_trap(); break;
 case 0xB6F7: b6_entry_B6F7(); break;
-case 0xB70C: if (swbank == prg[4]) b4_LB70C(); else __builtin_trap(); break;
+case 0xB70C: if (swbank == prg[4]) b4_entry_B70C(); else __builtin_trap(); break;
 case 0xB70F: if (swbank == prg[4]) b4_LB70F(); else b6_entry_B70F(); break;
 case 0xB719: if (swbank == prg[4]) b4_LB719(); else __builtin_trap(); break;
 case 0xB71C: if (swbank == prg[4]) b4_LB71C(); else __builtin_trap(); break;
@@ -46760,6 +46803,7 @@ case 0xB53D: if (swbank == prg[6]) b6_entry_B53D(); else __builtin_trap(); break
 case 0xB575: if (swbank == prg[6]) b6_entry_B575(); else __builtin_trap(); break;
 case 0xB578: if (swbank == prg[6]) b6_entry_B578(); else __builtin_trap(); break;
 case 0xB57B: if (swbank == prg[6]) b6_entry_B57B(); else __builtin_trap(); break;
+case 0xB20C: if (swbank == prg[6]) b6_entry_B20C(); else __builtin_trap(); break;
 case 0xB20F: if (swbank == prg[6]) b6_entry_B20F(); else __builtin_trap(); break;
 case 0xB58E: if (swbank == prg[6]) b6_entry_B58E(); else __builtin_trap(); break;
 case 0xB253: if (swbank == prg[6]) b6_entry_B253(); else __builtin_trap(); break;
@@ -46817,6 +46861,7 @@ case 0x8798: if (swbank == prg[6]) b6_Q8798(); else __builtin_trap(); break;
 case 0x879B: if (swbank == prg[6]) b6_Q879B(); else __builtin_trap(); break;
 case 0xB922: if (swbank == prg[4]) b4_B922(); else __builtin_trap(); break;
 case 0xB925: if (swbank == prg[4]) b4_B925(); else __builtin_trap(); break;
+case 0xBBC2: if (swbank == prg[4]) b4_entry_BBC2(); else __builtin_trap(); break;
 case 0xBCD9: if (swbank == prg[4]) b4_BCD9(); else __builtin_trap(); break;
 case 0xBCDC: if (swbank == prg[4]) b4_BCDC(); else __builtin_trap(); break;
 case 0xBD09: if (swbank == prg[4]) b4_BD09(); else __builtin_trap(); break;
@@ -48262,13 +48307,18 @@ static void b4_entry_B623(void);
 static void b4_entry_B64D(void);
 static void b4_entry_B650(void);
 static void b4_LB65A(void);
+static void b4_entry_B65B(void);
 static void b4_entry_B65E(void);
 static void b4_entry_B680(void);
+static void b4_entry_B6A6(void);
 static void b4_entry_B6A9(void);
 static void b4_entry_B6AE(void);
+static void b4_entry_B6AF(void);
 static void b4_entry_B6B2(void);
 static void b4_entry_B6C3(void);
 static void b4_entry_B6E0(void);
+static void b4_entry_B70C(void);
+static void b4_entry_B718(void);
 static void b4_entry_B747(void);
 static void b4_entry_B785(void);
 static void b4_entry_B78F(void);
@@ -48303,7 +48353,10 @@ static void b4_entry_92AC(void);
 static void b4_entry_8BFD(void);
 static void b4_entry_B132(void);
 static void b4_entry_B135(void);
+static void b4_entry_B4E1(void);
+static void b4_entry_B4ED(void);
 static void b4_entry_B4E4(void);
+static void b4_entry_B4EE(void);
 static void b4_entry_B4F1(void);
 static void b4_entry_B7BD(void);
 static void b4_entry_B82C(void);
@@ -48317,6 +48370,8 @@ static void b4_entry_BAE7(void);
 static void b4_entry_BB03(void);
 static void b4_entry_BB93(void);
 static void b4_entry_BBA9(void);
+static void b4_entry_BBC2(void);
+static void b4_entry_BBE2(void);
 static void b4_entry_BC02(void);
 static void b4_entry_BC9F(void);
 static void b4_entry_BCC5(void);
@@ -68883,6 +68938,15 @@ return;
 nmi_pc = 0xB65B;
 nmi_poll("b4_LB65A");
 }
+static void __attribute__((used)) b4_entry_B65B(void) {
+nmi_pc = 0xB65B;
+nmi_poll("b4_entry_B65B");
+nmi_poll("b4_entry_B65B");
+cycles += 3;
+b4_entry_B680(); return;
+nmi_pc = 0xB65E;
+nmi_poll("b4_entry_B65B");
+}
 static void __attribute__((used)) b4_entry_B65E(void) {
 nmi_pc = 0xB65E;
 nmi_poll("b4_entry_B65E");
@@ -69343,6 +69407,15 @@ nmi_pc = 0xC210;
 nmi_poll("b7_entry_C20D");
 }
 
+static void __attribute__((used)) b4_entry_B560(void) {
+nmi_pc = 0xB560;
+nmi_poll("b4_entry_B560");
+nmi_poll("b4_entry_B560");
+cycles += 3;
+b4_entry_B57D(); return;
+nmi_pc = 0xB563;
+nmi_poll("b4_entry_B560");
+}
 static void __attribute__((used)) b4_entry_B563(void) {
 nmi_pc = 0xB563;
 nmi_poll("b4_entry_B563");
@@ -69668,6 +69741,15 @@ b7_entry_C063(); return;
 nmi_pc = 0xB6A6;
 nmi_poll("b4_LB6A2");
 }
+static void __attribute__((used)) b4_entry_B6A6(void) {
+nmi_pc = 0xB6A6;
+nmi_poll("b4_entry_B6A6");
+nmi_poll("b4_entry_B6A6");
+cycles += 3;
+b4_entry_B6AE(); return;
+nmi_pc = 0xB6A9;
+nmi_poll("b4_entry_B6A6");
+}
 static void __attribute__((used)) b4_entry_B6A9(void) {
 nmi_pc = 0xB6A9;
 nmi_poll("b4_entry_B6A9");
@@ -69695,6 +69777,15 @@ cycles += 6;
 return;
 nmi_pc = 0xB6AF;
 nmi_poll("b4_entry_B6AE");
+}
+static void __attribute__((used)) b4_entry_B6AF(void) {
+nmi_pc = 0xB6AF;
+nmi_poll("b4_entry_B6AF");
+nmi_poll("b4_entry_B6AF");
+cycles += 3;
+b4_entry_B6E0(); return;
+nmi_pc = 0xB6B2;
+nmi_poll("b4_entry_B6AF");
 }
 static void __attribute__((used)) b4_entry_B6B2(void) {
 nmi_pc = 0xB6B2;
@@ -72372,6 +72463,23 @@ b7_entry_C114(); return;
 nmi_pc = 0xB14B;
 nmi_poll("b4_entry_B135");
 }
+static void __attribute__((used)) b4_entry_B4E1(void) {
+nmi_pc = 0xB4E1;
+nmi_poll("b4_entry_B4E1");
+nmi_poll("b4_entry_B4E1");
+cycles += 3;
+b4_entry_B4ED(); return;
+nmi_pc = 0xB4E4;
+nmi_poll("b4_entry_B4E1");
+}
+static void __attribute__((used)) b4_entry_B4ED(void) {
+nmi_pc = 0xB4ED;
+nmi_poll("b4_entry_B4ED");
+cycles += 6;
+return;
+nmi_pc = 0xB4EE;
+nmi_poll("b4_entry_B4ED");
+}
 static void __attribute__((used)) b4_entry_B4E4(void) {
 nmi_pc = 0xB4E4;
 nmi_poll("b4_entry_B4E4");
@@ -72401,6 +72509,15 @@ cycles += 6;
 return;
 nmi_pc = 0xB4EE;
 nmi_poll("b4_entry_B4E4");
+}
+static void __attribute__((used)) b4_entry_B4EE(void) {
+nmi_pc = 0xB4EE;
+nmi_poll("b4_entry_B4EE");
+nmi_poll("b4_entry_B4EE");
+cycles += 3;
+b4_entry_B54F(); return;
+nmi_pc = 0xB4F1;
+nmi_poll("b4_entry_B4EE");
 }
 static void __attribute__((used)) b4_entry_B4F1(void) {
 nmi_pc = 0xB4F1;
@@ -73713,6 +73830,23 @@ cycles += 6;
 return;
 nmi_pc = 0xBBC2;
 nmi_poll("b4_LBBC1");
+}
+static void __attribute__((used)) b4_entry_BBC2(void) {
+nmi_pc = 0xBBC2;
+nmi_poll("b4_entry_BBC2");
+nmi_poll("b4_entry_BBC2");
+cycles += 3;
+b4_entry_BBE2(); return;
+nmi_pc = 0xBBC5;
+nmi_poll("b4_entry_BBC2");
+}
+static void __attribute__((used)) b4_entry_BBE2(void) {
+nmi_pc = 0xBBE2;
+nmi_poll("b4_entry_BBE2");
+cycles += 6;
+return;
+nmi_pc = 0xBBE3;
+nmi_poll("b4_entry_BBE2");
 }
 static void __attribute__((used)) b4_entry_BC02(void) {
 nmi_pc = 0xBC02;
@@ -75462,8 +75596,11 @@ static void b6_entry_9C2D(void);
 static void b6_entry_9C34(void);
 static void b6_entry_9C3B(void);
 static void b6_entry_9C42(void);
+static void b6_entry_9C46(void);
 static void b6_entry_9C49(void);
+static void b6_entry_9C4D(void);
 static void b6_entry_9C50(void);
+static void b6_entry_9C54(void);
 static void b6_entry_9C57(void);
 static void b6_entry_9C68(void);
 static void b6_entry_9C6B(void);
@@ -75653,6 +75790,7 @@ static void b6_entry_ACC6(void);
 static void b6_entry_ACD0(void);
 static void b6_entry_ACFE(void);
 static void b6_entry_AD03(void);
+static void b6_entry_AD08(void);
 static void b6_entry_AD0B(void);
 static void b6_entry_AD1A(void);
 static void b6_entry_AD22(void);
@@ -75700,6 +75838,7 @@ static void b6_entry_B3E6(void);
 static void b6_entry_B3FD(void);
 static void b6_entry_B3FE(void);
 static void b6_entry_B202(void);
+static void b6_entry_B20C(void);
 static void b6_entry_B20F(void);
 static void b6_entry_B253(void);
 static void b6_entry_B401(void);
@@ -75725,6 +75864,7 @@ static void b6_entry_B6B8(void);
 static void b6_entry_B6E7(void);
 static void b6_entry_B6EC(void);
 static void b6_entry_B6EF(void);
+static void b6_entry_B6F4(void);
 static void b6_entry_B6F7(void);
 static void b6_entry_B708(void);
 static void b6_entry_B70F(void);
@@ -90629,6 +90769,84 @@ nmi_poll("b6_entry_9C42");
 b6_entry_9C49();
 return;
 }
+static void __attribute__((used)) b6_entry_9C46(void) {
+nmi_pc = 0x9C46;
+nmi_poll("b6_entry_9C46");
+;
+cycles += 2;
+nmi_pc = 0x9C47;
+nmi_poll("b6_entry_9C46");
+;
+cycles += 2;
+nmi_pc = 0x9C48;
+nmi_poll("b6_entry_9C46");
+;
+cycles += 2;
+nmi_pc = 0x9C49;
+nmi_poll("b6_entry_9C46");
+A = 0x06; setZN(A);
+cycles += 2;
+nmi_pc = 0x9C4B;
+nmi_poll("b6_entry_9C46");
+cycles += 2;
+if ((!(P & 0x02))) { cycles += 1; b6_L9C5B(); return; }
+nmi_pc = 0x9C4D;
+nmi_poll("b6_entry_9C46");
+b6_entry_9C4D();
+return;
+}
+static void __attribute__((used)) b6_entry_9C4D(void) {
+nmi_pc = 0x9C4D;
+nmi_poll("b6_entry_9C4D");
+;
+cycles += 2;
+nmi_pc = 0x9C4E;
+nmi_poll("b6_entry_9C4D");
+;
+cycles += 2;
+nmi_pc = 0x9C4F;
+nmi_poll("b6_entry_9C4D");
+;
+cycles += 2;
+nmi_pc = 0x9C50;
+nmi_poll("b6_entry_9C4D");
+A = 0x07; setZN(A);
+cycles += 2;
+nmi_pc = 0x9C52;
+nmi_poll("b6_entry_9C4D");
+cycles += 2;
+if ((!(P & 0x02))) { cycles += 1; b6_L9C5B(); return; }
+nmi_pc = 0x9C54;
+nmi_poll("b6_entry_9C4D");
+b6_entry_9C54();
+return;
+}
+static void __attribute__((used)) b6_entry_9C54(void) {
+nmi_pc = 0x9C54;
+nmi_poll("b6_entry_9C54");
+;
+cycles += 2;
+nmi_pc = 0x9C55;
+nmi_poll("b6_entry_9C54");
+;
+cycles += 2;
+nmi_pc = 0x9C56;
+nmi_poll("b6_entry_9C54");
+;
+cycles += 2;
+nmi_pc = 0x9C57;
+nmi_poll("b6_entry_9C54");
+A = 0x08; setZN(A);
+cycles += 2;
+nmi_pc = 0x9C59;
+nmi_poll("b6_entry_9C54");
+cycles += 2;
+if ((!(P & 0x02))) { cycles += 1; b6_L9C5B(); return; }
+nmi_pc = 0x9C5B;
+nmi_poll("b6_entry_9C54");
+b6_L9C5B();
+return;
+}
 static void __attribute__((used)) b6_entry_9C49(void) {
 nmi_pc = 0x9C49;
 nmi_poll("b6_entry_9C49");
@@ -100158,6 +100376,15 @@ return;
 nmi_pc = 0xAD08;
 nmi_poll("b6_entry_AD03");
 }
+static void __attribute__((used)) b6_entry_AD08(void) {
+nmi_pc = 0xAD08;
+nmi_poll("b6_entry_AD08");
+nmi_poll("b6_entry_AD08");
+cycles += 3;
+b6_entry_ADA9(); return;
+nmi_pc = 0xAD0B;
+nmi_poll("b6_entry_AD08");
+}
 static void __attribute__((used)) b6_entry_AD0B(void) {
 nmi_pc = 0xAD0B;
 nmi_poll("b6_entry_AD0B");
@@ -102034,6 +102261,15 @@ cycles += 6;
 return;
 nmi_pc = 0xB1FF;
 nmi_poll("b6_LB1FE");
+}
+static void __attribute__((used)) b6_entry_B20C(void) {
+nmi_pc = 0xB20C;
+nmi_poll("b6_entry_B20C");
+nmi_poll("b6_entry_B20C");
+cycles += 3;
+b6_entry_B23F(); return;
+nmi_pc = 0xB20F;
+nmi_poll("b6_entry_B20C");
 }
 static void __attribute__((used)) b6_entry_B20F(void) {
 nmi_pc = 0xB20F;
@@ -104642,6 +104878,15 @@ cycles += 6;
 return;
 nmi_pc = 0xB6F4;
 nmi_poll("b6_entry_B6EF");
+}
+static void __attribute__((used)) b6_entry_B6F4(void) {
+nmi_pc = 0xB6F4;
+nmi_poll("b6_entry_B6F4");
+nmi_poll("b6_entry_B6F4");
+cycles += 3;
+b6_entry_B787(); return;
+nmi_pc = 0xB6F7;
+nmi_poll("b6_entry_B6F4");
 }
 static void __attribute__((used)) b6_entry_B6F7(void) {
 nmi_pc = 0xB6F7;

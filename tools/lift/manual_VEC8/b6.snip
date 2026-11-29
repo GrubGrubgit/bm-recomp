@@ -1,0 +1,31 @@
+entry_9C46:
+        nop
+        nop
+        nop
+        lda     #$06
+        bne     entry_9C5B
+entry_9C4D:
+        nop
+        nop
+        nop
+        lda     #$07
+        bne     entry_9C5B
+entry_9C54:
+        nop
+        nop
+        nop
+        lda     #$08
+        bne     entry_9C5B
+entry_9C5B:
+        sta     $50
+        lda     #$35
+        sta     $46
+        lda     #$FF
+        sta     $51
+        jmp     entry_D2B9
+entry_B20C:
+        jmp     entry_B23F
+entry_AD08:
+        jmp     entry_ADA9
+entry_B6F4:
+        jmp     entry_B787
