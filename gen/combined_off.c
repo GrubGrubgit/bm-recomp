@@ -49,6 +49,7 @@ static void b6_entry_9E85(void);
 static void b6_entry_A314(void);
 static void b6_entry_A350(void);
 uint8_t ram[0x800];
+uint8_t wram[0x2000];
 #define stk (ram + 0x100)
 uint8_t prg[8][0x4000];
 uint8_t *swbank = prg[0];
@@ -250,6 +251,7 @@ static uint8_t RD(uint16_t a) { sync_dots();
         if (pad_pos2 < 8) return (uint8_t)((pad_latch2 >> (pad_pos2++)) & 1);
         return 0;
     }
+    if (a >= 0x6000) return (chr0 & 0x10) ? 0 : wram[a - 0x6000];
     return 0;
 }
 static void WR(uint16_t a, uint8_t v) { sync_dots();
@@ -290,7 +292,7 @@ static void WR(uint16_t a, uint8_t v) { sync_dots();
     if (a == 0x4017) return;
     if (a < 0x4020) return;
     if (a < 0x6000) return;
-    if (a < 0x8000) return;
+    if (a < 0x8000) { if (!(chr0 & 0x10)) wram[a - 0x6000] = v; return; }
     if (v & 0x80) { mmc_count = 0; mmc_ctrl |= 0x0C; swbank = prg[0]; return; }
     mmc_shift = ((v & 1) << 4) | (mmc_shift >> 1);
     if (++mmc_count == 5) {
